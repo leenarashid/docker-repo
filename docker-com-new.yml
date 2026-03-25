@@ -1,0 +1,35 @@
+services:
+  mysql:
+    image: mysql8.0
+    container_name: mydb-ctr
+    environments:
+       MYSQL_ROOT_PASSWORD: Test123@
+       MYSQL_DATABASE: mydb
+    healthcheck: 
+       test: ["CMD", "mysqladmin" , "ping" , "-h" , "localhost"] 
+       interval:
+       timeout:
+       retires:
+       startPeriod: 30s
+    ports:
+      - "3306:3306"
+    volumes:
+      - myvol:/var/lib/mysql
+    networks:
+      - mynetwork
+  pythonapp:
+     build: .
+     conatiner_name: python-ctr
+     environment:
+       MYSQL_USER: r
+       MYSQL_PASSWORD: mypass
+       MYSQL_HOST: 
+       MYSQL_DATABASE:
+       MYSQL_HOST: mysql-ctr
+     ports:
+       - "5000:5000"
+     depends_on: service_heaalthy
+     network:
+       - mynet
+           
+
